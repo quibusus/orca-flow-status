@@ -6,7 +6,7 @@ An Orca sidebar panel that shows where the focused workspace stands:
 - **Your requests**: what you asked the agent for, and what it is working on now. Open by default when there is no plan.
 - **Still open**: the last list of remaining work the agent gave you.
 - **Pull requests**: the PRs for this work, with their state, review, checks and conflicts.
-- **Steps**: the steps your repository defines, such as code review, and whether each one ran.
+- **Steps**: what your repository asks for, such as code review, and whether each one ran. AI can extract them from your docs, you can define them yourself, or both.
 
 A review that ran before the latest changes shows as **outdated**, with the number of files changed since.
 
@@ -20,7 +20,23 @@ orca plugin install quibusus/orca-flow-status
 
 It runs its own code, so Orca lists the access it asks for and prints the command that approves it. Then open the panel with `orca plugin open quibusus.flow-status`. It needs Orca 1.4.259 or newer. See [Access](#access) for what it reads and runs.
 
-## Define the steps
+## Steps: extracted, defined, or both
+
+| | How | Good for |
+|---|---|---|
+| **Extracted** | Press "Find steps with AI". Claude reads the repository's docs, such as `CLAUDE.md`, and lists the steps they describe. | Starting without any setup |
+| **Defined** | List them in `.orca-flow.json`. | A fixed order, shared with your team |
+| **Both** | Define the ones that matter and let AI add what your docs also ask for. | Catching what your file misses |
+
+With both, your own steps come first and in your order. AI only adds steps your file does not have, and they are listed apart under "Found by AI". Either way, Flow checks by itself whether a step ran, if it can be recognized by a skill, command or subagent.
+
+### Extract steps with AI
+
+"Find steps with AI" sends the repository's `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, pull request docs and skill names to Claude, and lists the steps they describe that your file does not have. It runs only when you press it, through your own `claude` command, and uses your Claude plan. Claude gets no tools.
+
+What it finds is kept in the plugin's storage, shared by all worktrees of the repository, and shown apart under "Found by AI" with the rule each step comes from. It can be wrong: remove a step, or copy the good ones into `.orca-flow.json`.
+
+### Define steps yourself
 
 Put `.orca-flow.json` at the root of the repository (or of a folder workspace). A linked worktree without one uses the file in the main checkout:
 
@@ -45,12 +61,6 @@ Put `.orca-flow.json` at the root of the repository (or of a folder workspace). 
 List the steps in the order you take them. If a later step ran and there is no sign of an earlier one, the earlier one moves to "Not seen here" and no longer counts. Steps with `recheckAfterChanges` and steps you tick yourself always stay in the list.
 
 A step with no `skills`, `commands` or `agents` gets a "Mark done" button.
-
-## Find steps with AI
-
-"Find steps with AI" sends the repository's `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, pull request docs and skill names to Claude, and lists the steps they describe that your file does not have. It runs only when you press it, through your own `claude` command, and uses your Claude plan. Claude gets no tools.
-
-What it finds is kept in the plugin's storage, shared by all worktrees of the repository, and shown apart under "Found by AI" with the rule each step comes from. It can be wrong: remove a step, or copy the good ones into `.orca-flow.json`.
 
 ## How it knows
 
