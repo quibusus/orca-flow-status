@@ -1,0 +1,45 @@
+{
+  "manifestVersion": 2,
+  "id": "flow-status",
+  "name": "Flow Status",
+  "version": "0.1.0",
+  "description": "Shows where a workspace stands in its flow: plan tasks done, and the repo's own steps such as code review, read from local Claude Code sessions.",
+  "license": "MIT",
+  "homepage": "https://github.com/quibusus/orca-flow-status",
+  "engines": {
+    "orca": ">=1.4.259"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "flow-status",
+        "title": "Flow",
+        "icon": "flag",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      },
+      {
+        "on": "agent.status.changed"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "storage:own"
+    }
+  ]
+}

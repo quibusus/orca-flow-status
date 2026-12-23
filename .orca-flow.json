@@ -1,0 +1,8 @@
+{
+  "steps": [
+    { "name": "Type check", "commands": ["npx tsc", "npm run typecheck"], "recheckAfterChanges": true },
+    { "name": "Tests", "commands": ["orca plugin test"], "recheckAfterChanges": true },
+    { "name": "Code review", "skills": ["code-review"], "recheckAfterChanges": true },
+    { "name": "PR", "commands": ["gh pr create"] }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "typecheck": "tsc -p ." },
+  "devDependencies": { "@types/node": "^24", "typescript": "^5.9" }
+}
