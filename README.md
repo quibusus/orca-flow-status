@@ -10,6 +10,8 @@ An Orca sidebar panel that shows where the focused workspace stands:
 
 A review that ran before the latest changes shows as **outdated**, with the number of files changed since.
 
+![Pull requests with their checks, next to steps where the code review is outdated](images/steps.png)
+
 ## Install
 
 ```sh

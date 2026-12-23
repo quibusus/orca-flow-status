@@ -6,6 +6,22 @@
   "description": "Shows where a workspace stands in its flow: plan tasks done, and the repo's own steps such as code review, read from local Claude Code sessions.",
   "license": "MIT",
   "homepage": "https://github.com/quibusus/orca-flow-status",
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "The Flow panel with a plan of six tasks, three of them done and one running"
+  },
+  "screenshots": [
+    {
+      "path": "images/plan.png",
+      "alt": "Plan tasks with their state, next to a list of three items that are still open",
+      "caption": "Plan progress and open work"
+    },
+    {
+      "path": "images/steps.png",
+      "alt": "Three pull requests with their checks, next to five steps where the code review is outdated",
+      "caption": "Pull requests and your own steps"
+    }
+  ],
   "engines": {
     "orca": ">=1.4.259"
   },
