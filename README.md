@@ -1,8 +1,8 @@
-# Flow Status for Orca editor
+# Flow Status for Orca
 
 **See where your work stands without scrolling back through the chat.**
 
-Flow Status is a free plugin for [Orca editor](https://orca.dev), the open-source editor for running coding agents side by side. It adds a **Flow** panel to the sidebar that reads your [Claude Code](https://claude.com/claude-code) sessions and shows what is done, what is still open, and which steps you have not taken yet.
+Flow Status is a free plugin for [Orca](https://orca.dev), the open-source agent IDE for running coding agents side by side. It adds a **Flow** panel to the sidebar that reads your [Claude Code](https://claude.com/claude-code) sessions and shows what is done, what is still open, and which steps you have not taken yet.
 
 ![Flow Status: the Flow panel with a plan of six tasks, three of them done and one running](images/cover.png)
 
@@ -22,9 +22,9 @@ Did you change files after the code review? The review then shows as **outdated*
 
 ## Install
 
-You need [Orca editor](https://orca.dev) 1.4.259 or newer, and Claude Code. For the state of pull requests, also install the [GitHub CLI](https://cli.github.com) and sign in.
+You need [Orca](https://orca.dev) 1.4.259 or newer, and Claude Code. For the state of pull requests, also install the [GitHub CLI](https://cli.github.com) and sign in.
 
-**In Orca editor:** open **Settings → Plugins**, choose **Add plugin**, then **From a Git URL…**, and paste:
+**In Orca:** open **Settings → Plugins**, choose **Add plugin**, then **From a Git URL…**, and paste:
 
 ```
 https://github.com/quibusus/orca-flow-status
@@ -36,7 +36,7 @@ https://github.com/quibusus/orca-flow-status
 orca plugin install quibusus/orca-flow-status
 ```
 
-The plugin runs its own code, so Orca editor first lists the access it asks for. In a terminal, it then prints the command that approves it. See [Access](#access) for what the plugin reads and runs.
+The plugin runs its own code, so Orca first lists the access it asks for. In a terminal, it then prints the command that approves it. See [Access](#access) for what the plugin reads and runs.
 
 Then open a workspace and choose the flag icon in the right sidebar, or run `orca plugin open quibusus.flow-status`.
 
@@ -109,12 +109,12 @@ A workspace on another machine is read there, over your own SSH setup: the plugi
 ## Limits
 
 - Claude Code only: Codex and other agents are not read.
-- Workspaces on another machine need an SSH connection that Orca editor knows and that works without a password prompt.
+- Workspaces on another machine need an SSH connection that Orca knows and that works without a password prompt.
 - Sessions started in a subfolder of a repository are not found.
 
 ## Access
 
-It runs as a trusted worker, so Orca editor asks for approval. It reads session files and repositories, runs read-only `git` commands, and writes only to its own storage. It uses the network for three things: SSH to the machine a workspace is on, `gh` to read the state of pull requests, and `claude` when you press the AI search.
+It runs as a trusted worker, so Orca asks for approval. It reads session files and repositories, runs read-only `git` commands, and writes only to its own storage. It uses the network for three things: SSH to the machine a workspace is on, `gh` to read the state of pull requests, and `claude` when you press the AI search.
 
 ## Develop
 
